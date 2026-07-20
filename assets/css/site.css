@@ -142,8 +142,8 @@ a {
 
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(360px, 0.6fr);
-  gap: 48px;
+  grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.65fr);
+  gap: clamp(28px, 4vw, 48px);
   align-items: center;
   min-height: 660px;
   padding: 84px 0;
@@ -457,13 +457,11 @@ a {
   }
 
   .hero {
-    grid-template-columns: 1fr;
-    min-height: auto;
+    grid-template-columns: minmax(0, 1.35fr) minmax(220px, 0.65fr);
   }
 
   .hero-graphic {
-    width: min(72vw, 400px);
-    margin: 24px auto 0;
+    width: min(31vw, 280px);
   }
 
   .section-heading {
@@ -473,6 +471,17 @@ a {
 
   .section-heading > p {
     margin-left: 0;
+  }
+}
+
+@media (max-width: 700px) {
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .hero-graphic {
+    display: none;
   }
 }
 
