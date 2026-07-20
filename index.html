@@ -2,103 +2,256 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
-    <meta name="description" content="">
-    <meta name="author" content="">
-    <link rel="icon" href="../../favicon.ico">
-    <title>digitalpetri OPC-UA</title>
-    <!-- Bootstrap core CSS -->
-    <link href="./assets/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Custom styles for this template -->
-    <link href="./assets/css/jumbotron-narrow.css" rel="stylesheet">
-    <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
-    <!--[if lt IE 9]>
-    <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
-    <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
-    <![endif]-->
-    <script>
-    (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-    (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-    m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-    })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
-    ga('create', 'UA-54883050-1', 'auto');
-    ga('send', 'pageview');
-    </script>
+    <meta name="theme-color" content="#f3f0e8">
+    <meta
+      name="description"
+      content="digitalpetri builds focused, open-source Java libraries for industrial connectivity and communication protocols."
+    >
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="digitalpetri — Open-source building blocks">
+    <meta
+      property="og:description"
+      content="Focused Java libraries for industrial connectivity and communication protocols."
+    >
+    <meta property="og:url" content="https://www.digitalpetri.com/">
+    <meta property="og:image" content="https://www.digitalpetri.com/assets/og.png">
+    <meta
+      property="og:image:alt"
+      content="digitalpetri — Open-source building blocks for connected systems."
+    >
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://www.digitalpetri.com/">
+    <link rel="stylesheet" href="./assets/css/site.css">
+    <title>digitalpetri — Open-source building blocks</title>
   </head>
   <body>
-    <div class="container">
-      <nav class="navbar navbar-default">
-        <div class="container-fluid">
-          <div class="navbar-header">
-            <a class="navbar-brand" href="index.html">digitalpetri</a>
-          </div>
-          <div id="navbar" class="navbar-collapse collapse">
-            <ul class="nav navbar-nav navbar-right">
-              <li role="presentation"><a href="client.html">Client SDK</a></li>
-              <li role="presentation"><a href="server.html">Server SDK</a></li>
-              <li role="presentation"><a href="licensing.html">Licensing</a></li>
-            </ul>
-          </div>
-        </div>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="digitalpetri home">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span>digitalpetri</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <a href="#projects">Projects</a>
+        <a href="https://github.com/digitalpetri">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
-      <div class="jumbotron">
-        <h4>digitalpetri</h4>
-        <h1>OPC-UA</h1>
-        <p class="lead">Professionally developed, high-performance, open-source, OPC-UA Client and Server SDKs.</p>
-      </div>
-      <div class="row marketing">
-        <div class="col-lg-12">
-        <h3>What is OPC-UA?</h3>
-        <p>
-        OPC Unified Architecture is an interoperability standard that enables the secure and reliable exchange of industrial automation data while remaining cross-platform and vendor neutral. The specification, currently version 1.03, is developed and maintained by the OPC Foundation with the guidance of individual software developers, industry vendors, and end-users. It defines the interface between Clients and Servers, including access to real-time data, monitoring of alarms and events, historical data access, and data modeling.
-        </p>
-        </div>
-      </div>
-      <div class="row marketing">
-        <div class="col-lg-6">
-          <h4>Saves Time</h4>
-          <p>Leave the OPC-UA implementation details to the experts. Using a toolkit lets you focus on building your application insead rather than interoperability details.</p>
-        </div>
-        <div class="col-lg-6">
-          <h4>Reduces Costs</h4>
-          <p>Available as open-source or with commercial friendly licensing options at a significantly lower cost than an in-house implementation.</p>
-        </div>
-      </div>
-      <div class="row marketing">
-        <div class="col-lg-6">
-          <h4>Cross Platform</h4>
-          <p>Implemented in Java to take OPC-UA's platform-neutral approach to the next level. Interoperability with any OPC-UA product on any OS.</p>
-        </div>
-        <div class="col-lg-6">
-          <h4>Safe and Secure</h4>
-          <p>Safe and secure by default; supports Basic128Rsa15, Basic256, and Basic256Sha256 security profiles.</p>
-        </div>
-      </div>
+    </header>
 
-      <div class="row marketing">
-        <div class="col-lg-6">
-          <h4>Scalable</h4>
+    <main id="main-content">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> Open source · Built for the JVM</p>
+          <h1 id="hero-title">Building blocks for <em>connected systems.</em></h1>
+          <p class="hero-intro">
+            digitalpetri builds focused, dependable Java libraries for industrial connectivity
+            and communication protocols.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#projects">Explore projects</a>
+            <a class="button button-secondary" href="https://github.com/digitalpetri">
+              Follow on GitHub <span aria-hidden="true">↗</span>
+            </a>
+          </div>
         </div>
-        <div class="col-lg-6">
-          <h4>Performant</h4>
-        </div>
-      </div>
 
-      <div class="row marketing">
-        <div class="col-lg-6">
-          <h4>Robust and Reliable</h4>
+        <div class="hero-graphic" aria-hidden="true"></div>
+      </section>
+
+      <section class="projects" id="projects" aria-labelledby="projects-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span></span> Selected work</p>
+            <h2 id="projects-title">Projects worth a look</h2>
+          </div>
+          <p>From Eclipse Milo to focused protocol libraries for talking to machines and building reliable clients.</p>
         </div>
-        <div class="col-lg-6">
-          <h4>Open Source</h4>
+
+        <div class="project-grid">
+          <a class="project-card project-card-featured" data-repo="milo" href="https://github.com/eclipse-milo/milo">
+            <div class="project-card-topline">
+              <span class="project-index">01</span>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+            </div>
+            <div class="project-card-body">
+              <p class="project-kicker">Flagship · Eclipse project</p>
+              <h3>Eclipse Milo</h3>
+              <p>
+                A high-performance OPC UA stack with client and server SDKs, maintained as an
+                Eclipse Foundation project.
+              </p>
+            </div>
+            <div class="project-meta">
+              <span>Java</span>
+              <span data-stars>1,377 stars</span>
+              <span>EPL-2.0</span>
+            </div>
+          </a>
+
+          <a class="project-card" data-repo="modbus" href="https://github.com/digitalpetri/modbus">
+            <div class="project-card-topline">
+              <span class="project-index">02</span>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+            </div>
+            <div class="project-card-body">
+              <p class="project-kicker">Industrial protocol</p>
+              <h3>modbus</h3>
+              <p>
+                Modbus TCP, Modbus TCP Security, and Modbus RTU for Java 17+ — one focused,
+                modern toolkit.
+              </p>
+            </div>
+            <div class="project-meta">
+              <span>Java</span>
+              <span data-stars>853 stars</span>
+              <span>EPL-2.0</span>
+            </div>
+          </a>
+
+          <a class="project-card" data-repo="ethernet-ip" href="https://github.com/digitalpetri/ethernet-ip">
+            <div class="project-card-topline">
+              <span class="project-index">03</span>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+            </div>
+            <div class="project-card-body">
+              <p class="project-kicker">Industrial protocol</p>
+              <h3>ethernet-ip</h3>
+              <p>An asynchronous, non-blocking EtherNet/IP client for Java.</p>
+            </div>
+            <div class="project-meta">
+              <span>Java</span>
+              <span data-stars>170 stars</span>
+              <span>Apache-2.0</span>
+            </div>
+          </a>
+
+          <a class="project-card" data-repo="iec60870" href="https://github.com/digitalpetri/iec60870">
+            <div class="project-card-topline">
+              <span class="project-index">04</span>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+            </div>
+            <div class="project-card-body">
+              <p class="project-kicker">Telecontrol</p>
+              <h3>iec60870</h3>
+              <p>IEC 60870-5-104 and IEC 60870-5-101 companion profiles for Java.</p>
+            </div>
+            <div class="project-meta">
+              <span>Java</span>
+              <span data-stars>4 stars</span>
+              <span>EPL-2.0</span>
+            </div>
+          </a>
+
+          <a class="project-card" data-repo="strict-machine" href="https://github.com/digitalpetri/strict-machine">
+            <div class="project-card-topline">
+              <span class="project-index">05</span>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+            </div>
+            <div class="project-card-body">
+              <p class="project-kicker">Async foundation</p>
+              <h3>strict-machine</h3>
+              <p>A declarative DSL for asynchronously evaluated finite state machines on the JVM.</p>
+            </div>
+            <div class="project-meta">
+              <span>Java</span>
+              <span data-stars>31 stars</span>
+              <span>EPL-2.0</span>
+            </div>
+          </a>
+
+          <a class="project-card" data-repo="netty-channel-fsm" href="https://github.com/digitalpetri/netty-channel-fsm">
+            <div class="project-card-topline">
+              <span class="project-index">06</span>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+            </div>
+            <div class="project-card-body">
+              <p class="project-kicker">Async foundation</p>
+              <h3>netty-channel-fsm</h3>
+              <p>A finite state machine for managing asynchronous access to a Netty channel.</p>
+            </div>
+            <div class="project-meta">
+              <span>Java</span>
+              <span data-stars>22 stars</span>
+              <span>EPL-2.0</span>
+            </div>
+          </a>
+
+          <a class="project-card" data-repo="opc-ua-demo-server" href="https://github.com/digitalpetri/opc-ua-demo-server">
+            <div class="project-card-topline">
+              <span class="project-index">07</span>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+            </div>
+            <div class="project-card-body">
+              <p class="project-kicker">Reference project</p>
+              <h3>opc-ua-demo-server</h3>
+              <p>A ready-to-run OPC UA demo server and practical reference for Eclipse Milo.</p>
+            </div>
+            <div class="project-meta">
+              <span>Java</span>
+              <span data-stars>116 stars</span>
+              <span>Open source</span>
+            </div>
+          </a>
         </div>
-      </div>
-    <footer class="footer">
-      <p>&copy; digitalpetri 2016</p>
+
+        <a class="all-projects-link" href="https://github.com/orgs/digitalpetri/repositories">
+          View all repositories <span aria-hidden="true">→</span>
+        </a>
+      </section>
+
+      <section class="closing" aria-labelledby="closing-title">
+        <p class="eyebrow"><span></span> Small pieces, sharp edges</p>
+        <h2 id="closing-title">Software for the space between machines and applications.</h2>
+        <a href="https://github.com/digitalpetri">Browse the organization <span aria-hidden="true">↗</span></a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand" href="/" aria-label="digitalpetri home">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span>digitalpetri</span>
+      </a>
+      <p>Open-source software, built in the open.</p>
+      <p>© <span id="current-year">2026</span> digitalpetri</p>
     </footer>
-    </div> <!-- /container -->
-    <!-- IE10 viewport hack for Surface/desktop Windows 8 bug -->
-    <script src="../../assets/js/ie10-viewport-bug-workaround.js"></script>
+
+    <script>
+      document.getElementById("current-year").textContent = new Date().getFullYear();
+
+      Promise.all([
+        fetch("https://api.github.com/orgs/digitalpetri/repos?per_page=100"),
+        fetch("https://api.github.com/repos/eclipse-milo/milo")
+      ])
+        .then(async ([digitalpetriResponse, miloResponse]) => {
+          if (!digitalpetriResponse.ok || !miloResponse.ok) {
+            throw new Error("GitHub request failed");
+          }
+
+          const [digitalpetriRepositories, milo] = await Promise.all([
+            digitalpetriResponse.json(),
+            miloResponse.json()
+          ]);
+
+          return [...digitalpetriRepositories, milo];
+        })
+        .then((repositories) => {
+          const starCounts = new Map(
+            repositories.map((repository) => [repository.name, repository.stargazers_count])
+          );
+
+          document.querySelectorAll("[data-repo]").forEach((card) => {
+            const count = starCounts.get(card.dataset.repo);
+            const label = card.querySelector("[data-stars]");
+            if (typeof count === "number" && label) {
+              label.textContent = `${count.toLocaleString()} ${count === 1 ? "star" : "stars"}`;
+            }
+          });
+        })
+        .catch(() => {
+          // The page includes recent fallback counts when GitHub's public API is unavailable.
+        });
+    </script>
   </body>
 </html>
