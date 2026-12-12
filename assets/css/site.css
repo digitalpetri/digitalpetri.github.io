@@ -195,6 +195,16 @@ a {
   line-height: 1.55;
 }
 
+.hero-intro a {
+  color: var(--ink);
+  text-decoration-color: var(--violet);
+  text-underline-offset: 0.16em;
+}
+
+.hero-intro a:hover {
+  text-decoration-thickness: 2px;
+}
+
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
