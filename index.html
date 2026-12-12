@@ -2,257 +2,766 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f3f0e8">
+    <title>digitalpetri — OPC UA, Modbus and EtherNet/IP for Java</title>
     <meta
       name="description"
-      content="digitalpetri builds focused, open-source Java libraries for industrial connectivity and communication protocols."
+      content="Explore open-source Java libraries for OPC UA, Modbus, EtherNet/IP and IEC 60870-5. Try Nova, a free desktop OPC UA client built on Eclipse Milo."
     >
+    <link rel="canonical" href="https://www.digitalpetri.com/">
+
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#f3f0e8" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#121410" media="(prefers-color-scheme: dark)">
+
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
     <meta property="og:type" content="website">
-    <meta property="og:title" content="digitalpetri — Open-source building blocks">
+    <meta property="og:site_name" content="digitalpetri">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:url" content="https://www.digitalpetri.com/">
+    <meta property="og:title" content="digitalpetri — Java libraries for talking to machines">
     <meta
       property="og:description"
-      content="Focused Java libraries for industrial connectivity and communication protocols."
+      content="Find a Java library for your industrial protocol or connect to an OPC UA server with Nova, a free desktop client."
     >
-    <meta property="og:url" content="https://www.digitalpetri.com/">
-    <meta property="og:image" content="https://www.digitalpetri.com/assets/og.png">
+    <meta property="og:image" content="https://www.digitalpetri.com/assets/social-card.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta
       property="og:image:alt"
-      content="digitalpetri — Open-source building blocks for connected systems."
+      content="Java libraries from digitalpetri for OPC UA, Modbus, EtherNet/IP and IEC 60870-5, with their default ports."
     >
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="canonical" href="https://www.digitalpetri.com/">
-    <link rel="stylesheet" href="./assets/css/site.css">
-    <title>digitalpetri — Open-source building blocks</title>
+
+    <link rel="stylesheet" href="assets/css/site.css">
+    <script src="assets/js/site.js" defer></script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://www.digitalpetri.com/#organization",
+            "name": "digitalpetri",
+            "url": "https://www.digitalpetri.com/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://www.digitalpetri.com/assets/logo-512.png",
+              "width": 512,
+              "height": 512
+            },
+            "sameAs": ["https://github.com/digitalpetri"]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://www.digitalpetri.com/#website",
+            "url": "https://www.digitalpetri.com/",
+            "name": "digitalpetri",
+            "inLanguage": "en",
+            "publisher": { "@id": "https://www.digitalpetri.com/#organization" }
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://www.digitalpetri.com/#webpage",
+            "url": "https://www.digitalpetri.com/",
+            "name": "digitalpetri — OPC UA, Modbus and EtherNet/IP for Java",
+            "description": "Explore open-source Java libraries for OPC UA, Modbus, EtherNet/IP and IEC 60870-5. Try Nova, a free desktop OPC UA client built on Eclipse Milo.",
+            "inLanguage": "en",
+            "isPartOf": { "@id": "https://www.digitalpetri.com/#website" },
+            "about": { "@id": "https://www.digitalpetri.com/#organization" },
+            "primaryImageOfPage": {
+              "@type": "ImageObject",
+              "url": "https://www.digitalpetri.com/assets/social-card.png",
+              "width": 1200,
+              "height": 630
+            },
+            "relatedLink": ["https://nova.digitalpetri.com/"],
+            "mainEntity": { "@id": "https://www.digitalpetri.com/#projects" }
+          },
+          {
+            "@type": "ItemList",
+            "@id": "https://www.digitalpetri.com/#projects",
+            "name": "Open-source projects",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "item": {
+                  "@type": "SoftwareSourceCode",
+                  "name": "Eclipse Milo",
+                  "description": "Open-source OPC UA stack with client and server SDKs for Java.",
+                  "codeRepository": "https://github.com/eclipse-milo/milo",
+                  "programmingLanguage": "Java",
+                  "license": "https://spdx.org/licenses/EPL-2.0.html",
+                  "publisher": { "@type": "Organization", "name": "Eclipse Foundation", "url": "https://www.eclipse.org/" }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "item": {
+                  "@type": "SoftwareSourceCode",
+                  "name": "digitalpetri Modbus",
+                  "description": "Java client and server library for Modbus TCP, Modbus TCP Security, and Modbus RTU over serial or TCP.",
+                  "codeRepository": "https://github.com/digitalpetri/modbus",
+                  "programmingLanguage": "Java",
+                  "license": "https://spdx.org/licenses/EPL-2.0.html",
+                  "author": { "@id": "https://www.digitalpetri.com/#organization" }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "item": {
+                  "@type": "SoftwareSourceCode",
+                  "name": "ethernet-ip",
+                  "description": "Asynchronous, non-blocking EtherNet/IP and CIP client for Java.",
+                  "codeRepository": "https://github.com/digitalpetri/ethernet-ip",
+                  "programmingLanguage": "Java",
+                  "license": "https://spdx.org/licenses/Apache-2.0.html",
+                  "author": { "@id": "https://www.digitalpetri.com/#organization" }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 4,
+                "item": {
+                  "@type": "SoftwareSourceCode",
+                  "name": "iec60870",
+                  "description": "Java implementation of IEC 60870-5-104 and IEC 60870-5-101.",
+                  "codeRepository": "https://github.com/digitalpetri/iec60870",
+                  "programmingLanguage": "Java",
+                  "license": "https://spdx.org/licenses/EPL-2.0.html",
+                  "author": { "@id": "https://www.digitalpetri.com/#organization" }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 5,
+                "item": {
+                  "@type": "SoftwareSourceCode",
+                  "name": "strict-machine",
+                  "description": "Declarative DSL for asynchronously evaluated finite state machines on the JVM.",
+                  "codeRepository": "https://github.com/digitalpetri/strict-machine",
+                  "programmingLanguage": "Java",
+                  "license": "https://spdx.org/licenses/EPL-2.0.html",
+                  "author": { "@id": "https://www.digitalpetri.com/#organization" }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 6,
+                "item": {
+                  "@type": "SoftwareSourceCode",
+                  "name": "netty-channel-fsm",
+                  "description": "Finite state machine that manages asynchronous access to a Netty Channel.",
+                  "codeRepository": "https://github.com/digitalpetri/netty-channel-fsm",
+                  "programmingLanguage": "Java",
+                  "license": "https://spdx.org/licenses/EPL-2.0.html",
+                  "author": { "@id": "https://www.digitalpetri.com/#organization" }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 7,
+                "item": {
+                  "@type": "SoftwareSourceCode",
+                  "name": "byteops",
+                  "description": "Read and write primitive values in byte collections with explicit byte order and word order.",
+                  "codeRepository": "https://github.com/digitalpetri/byteops",
+                  "programmingLanguage": "Java",
+                  "license": "https://spdx.org/licenses/EPL-2.0.html",
+                  "author": { "@id": "https://www.digitalpetri.com/#organization" }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 8,
+                "item": {
+                  "@type": "SoftwareSourceCode",
+                  "name": "uanodeset",
+                  "description": "Support for working with OPC UA UANodeSet XML files.",
+                  "codeRepository": "https://github.com/digitalpetri/uanodeset",
+                  "programmingLanguage": "Java",
+                  "license": "https://spdx.org/licenses/EPL-2.0.html",
+                  "author": { "@id": "https://www.digitalpetri.com/#organization" }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 9,
+                "item": {
+                  "@type": "SoftwareSourceCode",
+                  "name": "ui-sandbox",
+                  "description": "A private Docker desktop for coding agents, with display controls and a Swing agent, through a CLI and MCP.",
+                  "codeRepository": "https://github.com/digitalpetri/ui-sandbox",
+                  "programmingLanguage": "Java",
+                  "license": "https://spdx.org/licenses/MIT.html",
+                  "author": { "@id": "https://www.digitalpetri.com/#organization" }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
 
     <header class="site-header">
-      <a class="brand" href="/" aria-label="digitalpetri home">
-        <span class="brand-mark" aria-hidden="true"><span></span></span>
-        <span>digitalpetri</span>
-      </a>
+      <div class="wrap site-header-inner">
+        <a class="brand" href="/" aria-label="digitalpetri home">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <circle class="mark-rim" cx="16" cy="16" r="14"/>
+            <circle class="mark-colony mark-colony-coral" cx="19.5" cy="19.5" r="4.6"/>
+            <circle class="mark-colony" cx="10.6" cy="12" r="2.6"/>
+            <circle class="mark-colony" cx="20" cy="9.4" r="1.5"/>
+          </svg>
+          <span>digitalpetri</span>
+        </a>
 
-      <nav aria-label="Primary navigation">
-        <a href="#projects">Projects</a>
-        <a href="https://github.com/digitalpetri">GitHub <span aria-hidden="true">↗</span></a>
-      </nav>
+        <nav class="site-nav" aria-label="Primary">
+          <ul>
+            <li class="nav-wide"><a href="#opc-ua">OPC UA</a></li>
+            <li class="nav-wide"><a href="#protocols">Field protocols</a></li>
+            <li class="nav-wide"><a href="#foundations">Foundations</a></li>
+            <li class="nav-narrow"><a href="#projects">Projects</a></li>
+            <li><a href="https://nova.digitalpetri.com/">Nova <span class="ext" aria-hidden="true">↗</span></a></li>
+            <li><a href="https://github.com/digitalpetri">GitHub <span class="ext" aria-hidden="true">↗</span></a></li>
+          </ul>
+        </nav>
+      </div>
     </header>
 
     <main id="main-content">
       <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <p class="eyebrow"><span></span> Open source · Built for the JVM</p>
-          <h1 id="hero-title">Building blocks for <em>connected systems.</em></h1>
-          <p class="hero-intro">
-            digitalpetri builds open-source Java libraries for industrial communication.
-            Browse servers and monitor live values with
-            <a href="https://nova.digitalpetri.com/">Nova, our free desktop OPC UA client</a>.
+        <div class="wrap hero-inner">
+          <div class="hero-copy">
+            <p class="eyebrow">Industrial protocols · Java</p>
+            <h1 id="hero-title">Java libraries for talking to <em>machines.</em></h1>
+            <p class="hero-lede">
+              Build industrial applications with open-source Java libraries for OPC&nbsp;UA, Modbus,
+              EtherNet/IP and IEC 60870-5. To explore a server without writing code, try
+              <a href="https://nova.digitalpetri.com/">Nova, a free desktop OPC UA client</a>.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#projects">Browse the libraries</a>
+              <a class="button button-secondary" href="https://nova.digitalpetri.com/">Get Nova <span class="ext" aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+
+          <div class="lanes" role="group" aria-labelledby="lanes-title">
+            <div class="lanes-head">
+              <p class="lanes-title" id="lanes-title">Pick a protocol</p>
+              <p class="lanes-axis" aria-hidden="true"><span>wire</span><span>library</span></p>
+            </div>
+            <ul class="lanes-list">
+              <li>
+                <a class="lane" href="#milo">
+                  <span class="lane-proto">OPC UA</span><span class="vh">, </span>
+                  <span class="lane-wire"><span class="lane-port">opc.tcp 4840</span><span class="lane-packet" aria-hidden="true"></span></span><span class="vh">, </span>
+                  <span class="lane-lib">Eclipse Milo</span>
+                </a>
+              </li>
+              <li>
+                <a class="lane" href="#modbus">
+                  <span class="lane-proto">Modbus</span><span class="vh">, </span>
+                  <span class="lane-wire"><span class="lane-port">tcp 502 · tls 802</span><span class="lane-packet" aria-hidden="true"></span></span><span class="vh">, </span>
+                  <span class="lane-lib">modbus</span>
+                </a>
+              </li>
+              <li>
+                <a class="lane" href="#ethernet-ip">
+                  <span class="lane-proto">EtherNet/IP</span><span class="vh">, </span>
+                  <span class="lane-wire"><span class="lane-port">tcp 44818</span><span class="lane-packet" aria-hidden="true"></span></span><span class="vh">, </span>
+                  <span class="lane-lib">ethernet-ip</span>
+                </a>
+              </li>
+              <li>
+                <a class="lane" href="#iec60870">
+                  <span class="lane-proto">IEC 60870-5</span><span class="vh">, </span>
+                  <span class="lane-wire"><span class="lane-port">tcp 2404 · serial</span><span class="lane-packet" aria-hidden="true"></span></span><span class="vh">, </span>
+                  <span class="lane-lib">iec60870</span>
+                </a>
+              </li>
+            </ul>
+            <p class="lanes-note">Your device may use a different port.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="demo" id="demo" aria-labelledby="demo-title">
+        <div class="wrap demo-inner">
+          <h2 class="demo-title" id="demo-title">Public OPC UA demo server</h2>
+          <div class="coord coord-large">
+            <code><span>opc.tcp://milo.digitalpetri.com</span><wbr><span>:62541/milo</span></code>
+            <button class="copy" type="button" data-copy="opc.tcp://milo.digitalpetri.com:62541/milo" aria-label="Copy the demo server endpoint URL" hidden>Copy</button>
+          </div>
+          <p class="demo-text">
+            Connect anonymously to test your client against Eclipse Milo. In Nova, choose
+            <strong>Try the Milo Demo Server</strong> to fill in this address.
           </p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#projects">Explore projects</a>
-            <a class="button button-secondary" href="https://github.com/digitalpetri">
-              Follow on GitHub <span aria-hidden="true">↗</span>
-            </a>
-          </div>
         </div>
-
-        <div class="hero-graphic" aria-hidden="true"></div>
       </section>
 
-      <section class="projects" id="projects" aria-labelledby="projects-title">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow"><span></span> Selected work</p>
-            <h2 id="projects-title">Projects worth a look</h2>
+      <div class="projects" id="projects">
+        <section class="section" id="opc-ua" aria-labelledby="opc-ua-title">
+          <div class="wrap">
+            <header class="section-head">
+              <p class="section-index" aria-hidden="true">01</p>
+              <h2 id="opc-ua-title">OPC UA</h2>
+              <p class="section-sub">A stack to build on, a client to work in, and a server to test against.</p>
+            </header>
+
+            <article class="feature feature-milo" id="milo" aria-labelledby="milo-title">
+              <div class="feature-copy">
+                <p class="kicker">Stack and SDKs · Eclipse Foundation project</p>
+                <h3 id="milo-title">Eclipse Milo</h3>
+                <p class="feature-lede">
+                  Build OPC UA clients and servers in Java. Milo targets OPC UA 1.05 and provides
+                  an open-source protocol stack, a client SDK and a server SDK.
+                </p>
+
+                <dl class="spec">
+                  <div><dt>Java</dt><dd>17 and later</dd></div>
+                  <div><dt>License</dt><dd>EPL-2.0</dd></div>
+                  <div><dt>Port</dt><dd>opc.tcp 4840</dd></div>
+                </dl>
+
+                <p class="coord-label">Maven</p>
+                <div class="coord">
+                  <code><span>org.eclipse.milo:</span><wbr><span>milo-sdk-client</span></code>
+                  <button class="copy" type="button" data-copy="org.eclipse.milo:milo-sdk-client" aria-label="Copy org.eclipse.milo:milo-sdk-client" hidden>Copy</button>
+                </div>
+                <div class="coord">
+                  <code><span>org.eclipse.milo:</span><wbr><span>milo-sdk-server</span></code>
+                  <button class="copy" type="button" data-copy="org.eclipse.milo:milo-sdk-server" aria-label="Copy org.eclipse.milo:milo-sdk-server" hidden>Copy</button>
+                </div>
+
+                <ul class="links">
+                  <li><a href="https://github.com/eclipse-milo/milo">Source on GitHub</a></li>
+                  <li><a href="https://github.com/eclipse-milo/milo/wiki">User guide</a></li>
+                  <li><a href="https://github.com/eclipse-milo/milo/wiki/Getting-Started">Getting started</a></li>
+                  <li><a href="https://central.sonatype.com/artifact/org.eclipse.milo/milo-sdk-client">Maven Central</a></li>
+                </ul>
+
+                <p class="feature-aside">
+                  Kevin Herron maintains digitalpetri and leads
+                  <a href="https://projects.eclipse.org/projects/iot.milo">Eclipse Milo</a>
+                  at the Eclipse Foundation.
+                </p>
+              </div>
+
+              <figure class="code">
+                <figcaption>Read the server clock from the public demo server</figcaption>
+                <pre tabindex="0"><code><span class="t">OpcUaClient</span> client = <span class="t">OpcUaClient</span>.create(
+    <span class="s">"opc.tcp://milo.digitalpetri.com:62541/milo"</span>);
+client.connect();
+
+<span class="t">DataValue</span> now = client.readValue(
+    <span class="n">0.0</span>,
+    <span class="t">TimestampsToReturn</span>.Both,
+    <span class="t">NodeIds</span>.Server_ServerStatus_CurrentTime);
+
+<span class="t">System</span>.out.println(now.getValue().getValue());
+client.disconnect();</code></pre>
+              </figure>
+            </article>
+
+            <article class="feature feature-nova" id="nova" aria-labelledby="nova-title">
+              <div class="feature-copy">
+                <p class="kicker">Desktop app · Free · Linux, macOS, Windows</p>
+                <h3 id="nova-title">Nova</h3>
+                <p class="feature-lede">
+                  Nova is a
+                  <a href="https://nova.digitalpetri.com/">free desktop OPC UA client for Linux, macOS and Windows</a>,
+                  built on Eclipse Milo. Browse an address space, write structures and arrays, call
+                  methods and watch values in subscriptions.
+                </p>
+
+                <dl class="spec spec-stacked">
+                  <div><dt>Runs on</dt><dd>Linux x64 (AppImage), macOS on Apple silicon (pkg), Windows x64 (installer)</dd></div>
+                  <div><dt>Setup</dt><dd>No account. Each package includes its Java runtime.</dd></div>
+                  <div><dt>Security</dt><dd>Every security policy Milo supports, including ECC and RSA-DH, with X.509 certificate management</dd></div>
+                  <div><dt>Agents</dt><dd>A local-only MCP server lets coding agents manage servers, certificates and subscriptions</dd></div>
+                </dl>
+
+                <div class="feature-actions">
+                  <a class="button button-primary" href="https://nova.digitalpetri.com/">Get Nova <span class="ext" aria-hidden="true">↗</span></a>
+                  <a class="text-link" href="https://nova.digitalpetri.com/manual/your-first-connection/">Your first connection</a>
+                  <a class="text-link" href="https://nova.digitalpetri.com/manual/">User manual</a>
+                </div>
+              </div>
+
+              <figure class="shot">
+                <picture>
+                  <source srcset="assets/nova-dark.webp" media="(prefers-color-scheme: dark)" width="1280" height="800">
+                  <img
+                    src="assets/nova-light.webp"
+                    width="1280"
+                    height="800"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Nova connected to the Eclipse Milo demo server, with the address space tree on the left and the Server object’s attributes and references on the right"
+                  >
+                </picture>
+              </figure>
+            </article>
+
+            <div class="entries entries-two">
+              <article class="entry" id="opc-ua-demo-server" aria-labelledby="demo-server-title">
+                <h3 id="demo-server-title" class="entry-name">opc-ua-demo-server</h3>
+                <p>
+                  Run the same Eclipse Milo demo server locally from source or with Docker.
+                  Connect to <code>opc.tcp://localhost:4840/milo</code> using the default configuration.
+                </p>
+                <div class="coord">
+                  <code>docker run --rm -p 127.0.0.1:4840:4840 digitalpetri/opc-ua-demo-server</code>
+                  <button class="copy" type="button" data-copy="docker run --rm -p 127.0.0.1:4840:4840 digitalpetri/opc-ua-demo-server" aria-label="Copy the docker run command" hidden>Copy</button>
+                </div>
+                <ul class="links">
+                  <li><a href="https://github.com/digitalpetri/opc-ua-demo-server">Source on GitHub</a></li>
+                  <li><a href="https://hub.docker.com/r/digitalpetri/opc-ua-demo-server">Docker Hub</a></li>
+                </ul>
+              </article>
+
+              <article class="entry" id="uanodeset" aria-labelledby="uanodeset-title">
+                <h3 id="uanodeset-title" class="entry-name">uanodeset</h3>
+                <p>
+                  Work with OPC UA information models published as UANodeSet XML files.
+                </p>
+                <div class="coord">
+                  <code><span>com.digitalpetri.opcua:</span><wbr><span>uanodeset-core</span></code>
+                  <button class="copy" type="button" data-copy="com.digitalpetri.opcua:uanodeset-core" aria-label="Copy com.digitalpetri.opcua:uanodeset-core" hidden>Copy</button>
+                </div>
+                <ul class="links">
+                  <li><a href="https://github.com/digitalpetri/uanodeset">Source on GitHub</a></li>
+                  <li><a href="https://central.sonatype.com/artifact/com.digitalpetri.opcua/uanodeset-core">Maven Central</a></li>
+                </ul>
+                <p class="entry-meta">EPL-2.0</p>
+              </article>
+            </div>
           </div>
-          <p>From Eclipse Milo to focused protocol libraries for talking to machines and building reliable clients.</p>
-        </div>
+        </section>
 
-        <div class="project-grid">
-          <a class="project-card project-card-featured" data-repo="milo" href="https://github.com/eclipse-milo/milo">
-            <div class="project-card-topline">
-              <span class="project-index">01</span>
-              <span class="project-arrow" aria-hidden="true">↗</span>
+        <section class="section section-tinted" id="protocols" aria-labelledby="protocols-title">
+          <div class="wrap">
+            <header class="section-head">
+              <p class="section-index" aria-hidden="true">02</p>
+              <h2 id="protocols-title">Field protocols</h2>
+              <p class="section-sub">For the PLCs, meters and RTUs that don’t speak OPC UA.</p>
+            </header>
+
+            <div class="sheet">
+              <article class="proto" id="modbus" aria-labelledby="modbus-title">
+                <div class="proto-head">
+                  <h3 id="modbus-title">Modbus</h3>
+                  <p class="proto-repo">digitalpetri/modbus</p>
+                  <p class="port">tcp 502 · tls 802 · serial</p>
+                </div>
+                <div class="proto-body">
+                  <p>
+                    Client and server for Modbus TCP, Modbus TCP Security (TLS) and Modbus RTU over
+                    serial or TCP. Typed request and response PDUs, pluggable transports and codecs, and
+                    synchronous or asynchronous client calls.
+                  </p>
+                  <dl class="spec">
+                    <div><dt>Roles</dt><dd>Client, server</dd></div>
+                    <div><dt>Java</dt><dd>17+</dd></div>
+                    <div><dt>License</dt><dd>EPL-2.0</dd></div>
+                  </dl>
+                </div>
+                <div class="proto-use">
+                  <p class="coord-label">Maven</p>
+                  <div class="coord">
+                    <code><span>com.digitalpetri.modbus:</span><wbr><span>modbus-tcp</span></code>
+                    <button class="copy" type="button" data-copy="com.digitalpetri.modbus:modbus-tcp" aria-label="Copy com.digitalpetri.modbus:modbus-tcp" hidden>Copy</button>
+                  </div>
+                  <p class="coord-note">Use <code>modbus-serial</code> for serial RTU.</p>
+                  <ul class="links">
+                    <li><a href="https://github.com/digitalpetri/modbus">Repository</a></li>
+                    <li><a href="https://github.com/digitalpetri/modbus/blob/master/docs/user/index.md">Documentation</a></li>
+                    <li><a href="https://central.sonatype.com/artifact/com.digitalpetri.modbus/modbus-tcp">Maven Central</a></li>
+                  </ul>
+                </div>
+              </article>
+
+              <article class="proto" id="ethernet-ip" aria-labelledby="ethernet-ip-title">
+                <div class="proto-head">
+                  <h3 id="ethernet-ip-title">EtherNet/IP</h3>
+                  <p class="proto-repo">digitalpetri/ethernet-ip</p>
+                  <p class="port">tcp 44818</p>
+                </div>
+                <div class="proto-body">
+                  <p>
+                    An asynchronous, non-blocking EtherNet/IP client. Invoke CIP services connected or
+                    unconnected, and read Logix tags with the Logix5000 data access services.
+                  </p>
+                  <dl class="spec">
+                    <div><dt>Roles</dt><dd>Client</dd></div>
+                    <div><dt>Java</dt><dd>11+</dd></div>
+                    <div><dt>License</dt><dd>Apache-2.0</dd></div>
+                  </dl>
+                </div>
+                <div class="proto-use">
+                  <p class="coord-label">Maven</p>
+                  <div class="coord">
+                    <code><span>com.digitalpetri.enip:</span><wbr><span>enip-client</span></code>
+                    <button class="copy" type="button" data-copy="com.digitalpetri.enip:enip-client" aria-label="Copy com.digitalpetri.enip:enip-client" hidden>Copy</button>
+                  </div>
+                  <p class="coord-note">Related modules include <code>cip-client</code> and <code>logix-services</code>.</p>
+                  <ul class="links">
+                    <li><a href="https://github.com/digitalpetri/ethernet-ip">Repository</a></li>
+                    <li><a href="https://github.com/digitalpetri/ethernet-ip/blob/master/logix-services/README.md">Logix services</a></li>
+                    <li><a href="https://central.sonatype.com/artifact/com.digitalpetri.enip/enip-client">Maven Central</a></li>
+                  </ul>
+                </div>
+              </article>
+
+              <article class="proto" id="iec60870" aria-labelledby="iec60870-title">
+                <div class="proto-head">
+                  <h3 id="iec60870-title">IEC 60870-5</h3>
+                  <p class="proto-repo">digitalpetri/iec60870</p>
+                  <p class="port">tcp 2404 · serial</p>
+                </div>
+                <div class="proto-body">
+                  <p>
+                    Controlling and controlled stations for IEC 60870-5-104 over TCP/IP and
+                    IEC 60870-5-101 over serial or TCP. A raw ASDU layer under a high-level station and
+                    point model, on Netty.
+                  </p>
+                  <dl class="spec">
+                    <div><dt>Roles</dt><dd>Client, server</dd></div>
+                    <div><dt>Java</dt><dd>17+</dd></div>
+                    <div><dt>License</dt><dd>EPL-2.0</dd></div>
+                  </dl>
+                </div>
+                <div class="proto-use">
+                  <p class="coord-label">Maven <span class="status">Pre-release</span></p>
+                  <div class="coord">
+                    <code><span>com.digitalpetri.iec60870:</span><wbr><span>iec60870-tcp</span></code>
+                    <button class="copy" type="button" data-copy="com.digitalpetri.iec60870:iec60870-tcp" aria-label="Copy com.digitalpetri.iec60870:iec60870-tcp" hidden>Copy</button>
+                  </div>
+                  <p class="coord-note">Build from source until the first Maven Central release.</p>
+                  <ul class="links">
+                    <li><a href="https://github.com/digitalpetri/iec60870">Repository</a></li>
+                    <li><a href="https://github.com/digitalpetri/iec60870/blob/main/docs/guide/getting-started.md">Getting started</a></li>
+                  </ul>
+                </div>
+              </article>
             </div>
-            <div class="project-card-body">
-              <p class="project-kicker">Flagship · Eclipse project</p>
-              <h3>Eclipse Milo</h3>
+          </div>
+        </section>
+
+        <section class="section" id="foundations" aria-labelledby="foundations-title">
+          <div class="wrap">
+            <header class="section-head">
+              <p class="section-index" aria-hidden="true">03</p>
+              <h2 id="foundations-title">Foundations</h2>
+              <p class="section-sub">The small pieces the protocol libraries share. They work in your own clients too.</p>
+            </header>
+
+            <figure class="graph">
+              <svg class="graph-svg" viewBox="0 0 720 330" aria-hidden="true" focusable="false">
+                <defs>
+                  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                    <path class="arrow-head" d="M0,0 L10,5 L0,10 z"/>
+                  </marker>
+                  <marker id="arrow-hot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                    <path class="arrow-head-hot" d="M0,0 L10,5 L0,10 z"/>
+                  </marker>
+                </defs>
+
+                <g class="tiers">
+                  <text x="0" y="45">apps</text>
+                  <text x="0" y="165">protocols</text>
+                  <text x="0" y="285">foundations</text>
+                  <line x1="0" y1="100" x2="720" y2="100"/>
+                  <line x1="0" y1="220" x2="720" y2="220"/>
+                </g>
+
+                <g class="edges">
+                  <line x1="192" y1="60" x2="214" y2="138" marker-end="url(#arrow)"/>
+                  <line x1="370" y1="60" x2="252" y2="138" marker-end="url(#arrow)"/>
+                  <line x1="216" y1="180" x2="216" y2="258" marker-end="url(#arrow)"/>
+                  <line x1="375" y1="280" x2="314" y2="280" marker-end="url(#arrow)"/>
+                </g>
+                <g class="edges edges-hot">
+                  <line x1="262" y1="180" x2="436" y2="258" marker-end="url(#arrow-hot)"/>
+                  <line x1="384" y1="180" x2="462" y2="258" marker-end="url(#arrow-hot)"/>
+                  <line x1="510" y1="180" x2="490" y2="258" marker-end="url(#arrow-hot)"/>
+                </g>
+
+                <g class="edge-labels">
+                  <text x="224" y="236">sessions</text>
+                  <text class="edge-label-angled" x="352" y="210" transform="rotate(24.1 352 210)">channels</text>
+                </g>
+
+                <g class="node">
+                  <rect x="148" y="20" width="84" height="40" rx="20"/>
+                  <text x="190" y="45">Nova</text>
+                </g>
+                <g class="node">
+                  <rect x="276" y="20" width="194" height="40" rx="20"/>
+                  <text x="373" y="45">opc-ua-demo-server</text>
+                </g>
+                <g class="node node-strong">
+                  <rect x="160" y="140" width="140" height="40" rx="20"/>
+                  <text x="230" y="165">Eclipse Milo</text>
+                </g>
+                <g class="node">
+                  <rect x="336" y="140" width="96" height="40" rx="20"/>
+                  <text x="384" y="165">modbus</text>
+                </g>
+                <g class="node">
+                  <rect x="446" y="140" width="136" height="40" rx="20"/>
+                  <text x="514" y="165">ethernet-ip</text>
+                </g>
+                <g class="node">
+                  <rect x="602" y="140" width="110" height="40" rx="20"/>
+                  <text x="657" y="165">iec60870</text>
+                </g>
+                <text class="node-note" x="657" y="200">Netty directly</text>
+                <g class="node">
+                  <rect x="148" y="260" width="164" height="40" rx="20"/>
+                  <text x="230" y="285">strict-machine</text>
+                </g>
+                <g class="node node-hub">
+                  <rect x="377" y="260" width="190" height="40" rx="20"/>
+                  <text x="472" y="285">netty-channel-fsm</text>
+                </g>
+              </svg>
+
+              <ul class="graph-list">
+                <li>Nova and opc-ua-demo-server are built on Eclipse Milo.</li>
+                <li>Eclipse Milo’s client runs its sessions on strict-machine and its TCP channels on netty-channel-fsm.</li>
+                <li>modbus-tcp and enip-client use netty-channel-fsm for their connections.</li>
+                <li>netty-channel-fsm is built on strict-machine.</li>
+                <li>iec60870 uses Netty directly.</li>
+              </ul>
+
+              <figcaption>
+                One connection state machine sits under three protocol stacks. An arrow means “uses”.
+              </figcaption>
+            </figure>
+
+            <div class="entries entries-three">
+              <article class="entry" id="netty-channel-fsm" aria-labelledby="ncf-title">
+                <h3 id="ncf-title" class="entry-name">netty-channel-fsm</h3>
+                <p>
+                  Keeps a Netty <code>Channel</code> connected behind <code>connect()</code>,
+                  <code>disconnect()</code> and <code>getChannel()</code>, with persistent and lazy
+                  reconnect modes.
+                </p>
+                <div class="coord">
+                  <code><span>com.digitalpetri.netty:</span><wbr><span>netty-channel-fsm</span></code>
+                  <button class="copy" type="button" data-copy="com.digitalpetri.netty:netty-channel-fsm" aria-label="Copy com.digitalpetri.netty:netty-channel-fsm" hidden>Copy</button>
+                </div>
+                <ul class="links">
+                  <li><a href="https://github.com/digitalpetri/netty-channel-fsm">Repository</a></li>
+                  <li><a href="https://central.sonatype.com/artifact/com.digitalpetri.netty/netty-channel-fsm">Maven Central</a></li>
+                </ul>
+                <p class="entry-meta">Java 11+ · EPL-2.0</p>
+              </article>
+
+              <article class="entry" id="strict-machine" aria-labelledby="sm-title">
+                <h3 id="sm-title" class="entry-name">strict-machine</h3>
+                <p>
+                  A declarative DSL for finite state machines that evaluate events asynchronously, with
+                  transition guards and actions.
+                </p>
+                <div class="coord">
+                  <code><span>com.digitalpetri.fsm:</span><wbr><span>strict-machine</span></code>
+                  <button class="copy" type="button" data-copy="com.digitalpetri.fsm:strict-machine" aria-label="Copy com.digitalpetri.fsm:strict-machine" hidden>Copy</button>
+                </div>
+                <ul class="links">
+                  <li><a href="https://github.com/digitalpetri/strict-machine">Repository</a></li>
+                  <li><a href="https://central.sonatype.com/artifact/com.digitalpetri.fsm/strict-machine">Maven Central</a></li>
+                </ul>
+                <p class="entry-meta">Java 11+ · EPL-2.0</p>
+              </article>
+
+              <article class="entry" id="byteops" aria-labelledby="byteops-title">
+                <h3 id="byteops-title" class="entry-name">byteops</h3>
+                <p>
+                  Read and write primitives in <code>byte[]</code>, <code>ByteBuffer</code> and Netty
+                  <code>ByteBuf</code> with explicit byte order and word order. The core module has no
+                  runtime dependencies.
+                </p>
+                <div class="coord">
+                  <code><span>com.digitalpetri.util:</span><wbr><span>byteops</span></code>
+                  <button class="copy" type="button" data-copy="com.digitalpetri.util:byteops" aria-label="Copy com.digitalpetri.util:byteops" hidden>Copy</button>
+                </div>
+                <ul class="links">
+                  <li><a href="https://github.com/digitalpetri/byteops">Repository</a></li>
+                  <li><a href="https://central.sonatype.com/artifact/com.digitalpetri.util/byteops">Maven Central</a></li>
+                </ul>
+                <p class="entry-meta">Java 11+ · EPL-2.0</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="section section-tools" id="tools" aria-labelledby="tools-title">
+          <div class="wrap tools-inner">
+            <header class="section-head">
+              <p class="section-index" aria-hidden="true">04</p>
+              <h2 id="tools-title">Tools</h2>
+              <p class="section-sub">For testing desktop software with coding agents.</p>
+            </header>
+
+            <article class="entry entry-wide" id="ui-sandbox" aria-labelledby="ui-sandbox-title">
+              <h3 id="ui-sandbox-title" class="entry-name">ui-sandbox</h3>
               <p>
-                A high-performance OPC UA stack with client and server SDKs, maintained as an
-                Eclipse Foundation project.
+                Gives a coding agent its own Linux desktop in Docker, so it can launch a GUI app, click
+                through a workflow and bring back screenshots while you keep your own keyboard and mouse.
+                Use it from the CLI or over MCP. For Swing apps, a Java agent finds components by name and
+                reads tables.
               </p>
-            </div>
-            <div class="project-meta">
-              <span>Java</span>
-              <span data-stars>1,377 stars</span>
-              <span>EPL-2.0</span>
-            </div>
-          </a>
-
-          <a class="project-card" data-repo="modbus" href="https://github.com/digitalpetri/modbus">
-            <div class="project-card-topline">
-              <span class="project-index">02</span>
-              <span class="project-arrow" aria-hidden="true">↗</span>
-            </div>
-            <div class="project-card-body">
-              <p class="project-kicker">Industrial protocol</p>
-              <h3>modbus</h3>
-              <p>
-                Modbus TCP, Modbus TCP Security, and Modbus RTU for Java 17+ — one focused,
-                modern toolkit.
-              </p>
-            </div>
-            <div class="project-meta">
-              <span>Java</span>
-              <span data-stars>853 stars</span>
-              <span>EPL-2.0</span>
-            </div>
-          </a>
-
-          <a class="project-card" data-repo="ethernet-ip" href="https://github.com/digitalpetri/ethernet-ip">
-            <div class="project-card-topline">
-              <span class="project-index">03</span>
-              <span class="project-arrow" aria-hidden="true">↗</span>
-            </div>
-            <div class="project-card-body">
-              <p class="project-kicker">Industrial protocol</p>
-              <h3>ethernet-ip</h3>
-              <p>An asynchronous, non-blocking EtherNet/IP client for Java.</p>
-            </div>
-            <div class="project-meta">
-              <span>Java</span>
-              <span data-stars>170 stars</span>
-              <span>Apache-2.0</span>
-            </div>
-          </a>
-
-          <a class="project-card" data-repo="iec60870" href="https://github.com/digitalpetri/iec60870">
-            <div class="project-card-topline">
-              <span class="project-index">04</span>
-              <span class="project-arrow" aria-hidden="true">↗</span>
-            </div>
-            <div class="project-card-body">
-              <p class="project-kicker">Telecontrol</p>
-              <h3>iec60870</h3>
-              <p>IEC 60870-5-104 and IEC 60870-5-101 companion profiles for Java.</p>
-            </div>
-            <div class="project-meta">
-              <span>Java</span>
-              <span data-stars>4 stars</span>
-              <span>EPL-2.0</span>
-            </div>
-          </a>
-
-          <a class="project-card" data-repo="strict-machine" href="https://github.com/digitalpetri/strict-machine">
-            <div class="project-card-topline">
-              <span class="project-index">05</span>
-              <span class="project-arrow" aria-hidden="true">↗</span>
-            </div>
-            <div class="project-card-body">
-              <p class="project-kicker">Async foundation</p>
-              <h3>strict-machine</h3>
-              <p>A declarative DSL for asynchronously evaluated finite state machines on the JVM.</p>
-            </div>
-            <div class="project-meta">
-              <span>Java</span>
-              <span data-stars>31 stars</span>
-              <span>EPL-2.0</span>
-            </div>
-          </a>
-
-          <a class="project-card" data-repo="netty-channel-fsm" href="https://github.com/digitalpetri/netty-channel-fsm">
-            <div class="project-card-topline">
-              <span class="project-index">06</span>
-              <span class="project-arrow" aria-hidden="true">↗</span>
-            </div>
-            <div class="project-card-body">
-              <p class="project-kicker">Async foundation</p>
-              <h3>netty-channel-fsm</h3>
-              <p>A finite state machine for managing asynchronous access to a Netty channel.</p>
-            </div>
-            <div class="project-meta">
-              <span>Java</span>
-              <span data-stars>22 stars</span>
-              <span>EPL-2.0</span>
-            </div>
-          </a>
-
-          <a class="project-card" data-repo="opc-ua-demo-server" href="https://github.com/digitalpetri/opc-ua-demo-server">
-            <div class="project-card-topline">
-              <span class="project-index">07</span>
-              <span class="project-arrow" aria-hidden="true">↗</span>
-            </div>
-            <div class="project-card-body">
-              <p class="project-kicker">Reference project</p>
-              <h3>opc-ua-demo-server</h3>
-              <p>A ready-to-run OPC UA demo server and practical reference for Eclipse Milo.</p>
-            </div>
-            <div class="project-meta">
-              <span>Java</span>
-              <span data-stars>116 stars</span>
-              <span>Open source</span>
-            </div>
-          </a>
-        </div>
-
-        <a class="all-projects-link" href="https://github.com/orgs/digitalpetri/repositories">
-          View all repositories <span aria-hidden="true">→</span>
-        </a>
-      </section>
+              <ul class="links">
+                <li><a href="https://github.com/digitalpetri/ui-sandbox">Repository</a></li>
+              </ul>
+              <p class="entry-meta">Linux host with Docker · MIT</p>
+            </article>
+          </div>
+        </section>
+      </div>
 
       <section class="closing" aria-labelledby="closing-title">
-        <p class="eyebrow"><span></span> Small pieces, sharp edges</p>
-        <h2 id="closing-title">Software for the space between machines and applications.</h2>
-        <a href="https://github.com/digitalpetri">Browse the organization <span aria-hidden="true">↗</span></a>
+        <div class="wrap closing-inner">
+          <p class="eyebrow">Small pieces, sharp edges</p>
+          <h2 id="closing-title">Software for the space between machines and applications.</h2>
+          <ul class="closing-links">
+            <li><a href="https://github.com/orgs/digitalpetri/repositories">All repositories <span aria-hidden="true">→</span></a></li>
+            <li><a href="https://github.com/digitalpetri">github.com/digitalpetri <span class="ext" aria-hidden="true">↗</span></a></li>
+          </ul>
+        </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <a class="brand" href="/" aria-label="digitalpetri home">
-        <span class="brand-mark" aria-hidden="true"><span></span></span>
-        <span>digitalpetri</span>
-      </a>
-      <p>Open-source software, built in the open.</p>
-      <p>© <span id="current-year">2026</span> digitalpetri</p>
+      <div class="wrap site-footer-inner">
+        <a class="brand" href="/" aria-label="digitalpetri home">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <circle class="mark-rim" cx="16" cy="16" r="14"/>
+            <circle class="mark-colony mark-colony-coral" cx="19.5" cy="19.5" r="4.6"/>
+            <circle class="mark-colony" cx="10.6" cy="12" r="2.6"/>
+            <circle class="mark-colony" cx="20" cy="9.4" r="1.5"/>
+          </svg>
+          <span>digitalpetri</span>
+        </a>
+        <p>Industrial protocol software for the JVM.</p>
+        <p>© <span data-year>2026</span> digitalpetri</p>
+      </div>
     </footer>
 
-    <script>
-      document.getElementById("current-year").textContent = new Date().getFullYear();
-
-      Promise.all([
-        fetch("https://api.github.com/orgs/digitalpetri/repos?per_page=100"),
-        fetch("https://api.github.com/repos/eclipse-milo/milo")
-      ])
-        .then(async ([digitalpetriResponse, miloResponse]) => {
-          if (!digitalpetriResponse.ok || !miloResponse.ok) {
-            throw new Error("GitHub request failed");
-          }
-
-          const [digitalpetriRepositories, milo] = await Promise.all([
-            digitalpetriResponse.json(),
-            miloResponse.json()
-          ]);
-
-          return [...digitalpetriRepositories, milo];
-        })
-        .then((repositories) => {
-          const starCounts = new Map(
-            repositories.map((repository) => [repository.name, repository.stargazers_count])
-          );
-
-          document.querySelectorAll("[data-repo]").forEach((card) => {
-            const count = starCounts.get(card.dataset.repo);
-            const label = card.querySelector("[data-stars]");
-            if (typeof count === "number" && label) {
-              label.textContent = `${count.toLocaleString()} ${count === 1 ? "star" : "stars"}`;
-            }
-          });
-        })
-        .catch(() => {
-          // The page includes recent fallback counts when GitHub's public API is unavailable.
-        });
-    </script>
+    <p class="vh" id="copy-status" role="status" aria-live="polite"></p>
   </body>
 </html>
